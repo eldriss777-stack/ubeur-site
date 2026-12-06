@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ubeur.fr/sitemap.xml
