@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="El Driss : le film Ubeur, la série Ubeur7, les albums Ubeur Songs, les livres, le théâtre et Ubeur Shop.">
+<title>Ubeur – El Driss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : site d'artiste, cinéma de nuit
+   IDEA une affiche de film de nuit : rétroviseur, néons, bitume
+   PICTURE la photo du rétroviseur « UBEUR » en pleine largeur
+   COLOUR nuit #0e0c0b, papier #f3ece4, rouge « Un film de » #ff5a14
+   TYPE Oswald + Inter
+   LAYOUT image plein écran, titre en bas à gauche ; sections en bandes */
+:root{color-scheme:dark;--bg:#0e0c0b;--bg2:#181412;--ink:#f3ece4;--mut:#b9aea4;--red:#ff5a14;--line:#3a302b}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:.4em}
+h3{font-size:24px;font-weight:500}
+p{margin:0 0 1em}
+.in{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,96px)}
+.alt{background:var(--bg2)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+.logo b{color:var(--red)}
+nav a.l{text-decoration:none;color:var(--mut);font-size:15px}
+nav a.l:hover{color:var(--ink)}
+.hero .in{padding-block:clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(64px,11vw,140px)}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:38em;color:#e9dfd6}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
+.tile{position:relative;display:block;aspect-ratio:3/4;border-radius:4px;overflow:hidden;text-decoration:none;background:var(--bg2);border:1px solid var(--line)}
+.tile img,.tile svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,7,.9),rgba(10,8,7,0) 55%)}
+.tile span{position:absolute;left:14px;bottom:12px;z-index:1;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,32px)}
+.tile:hover{border-color:var(--red)}
+.tile.mus{background:var(--red)}
+.tile.mus b{position:absolute;inset:0;display:grid;place-items:center;font-family:Oswald,sans-serif;font-size:clamp(70px,10vw,130px);color:#fff;line-height:1}
+.tile.mus b small{display:block;font-size:.22em;text-align:center}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:600;border:1px solid var(--ink)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.two{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.two img{width:100%;border-radius:4px;display:block}
+.film img{max-height:640px;object-fit:cover}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 22px}
+.facts div{border-left:3px solid var(--red);padding-left:12px}
+.facts b{display:block;font-family:Oswald,sans-serif;font-size:30px;line-height:1.1}
+.facts span{color:var(--mut);font-size:14px}
+.albums{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:28px}
+.al{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:4px;text-decoration:none;background:var(--bg)}
+.al:hover{border-color:var(--red)}
+.al.new{border-color:var(--red);background:linear-gradient(160deg,#2b1709,var(--bg) 70%)}
+.al small{color:var(--mut)}
+.al .cv{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#000;border-radius:3px;margin-bottom:8px}
+.al .tag{align-self:flex-start;font-size:13px;background:var(--red);color:#fff;padding:2px 8px;border-radius:3px}
+.books{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+.bk img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:block;margin-bottom:16px}
+.bk p{color:var(--ink);font-size:15px}
+.bk .lead{color:var(--ink)}
+.shop{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.shop svg{width:100%;height:auto;display:block}
+.soon{display:inline-block;border:1px dashed var(--red);color:var(--red);padding:6px 12px;border-radius:4px;font-weight:600}
+.about{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:200px minmax(0,1fr);align-items:start}
+.about img{width:200px;border-radius:4px;display:block}
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--mut)}
+footer .in{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+footer a{display:block;text-decoration:none;color:var(--ink);margin-bottom:4px}
+footer a:hover{color:var(--red)}
+@media(max-width:820px){.two,.shop{grid-template-columns:minmax(0,1fr)}.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a.l{font-size:14px}nav .in{gap:12px}.books{grid-template-columns:minmax(0,1fr)}.bk img{max-width:280px}.about{grid-template-columns:minmax(0,1fr)}.about img{width:160px}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#top">Ubeur<b>.</b></a>
+  <a class="l" href="#film">Film</a>
+  <a class="l" href="#serie">Série</a>
+  <a class="l" href="#musique">Musique</a>
+  <a class="l" href="#livres">Livres</a>
+  <a class="l" href="#theatre">Théâtre</a>
+  <a class="l" href="#boutique">Ubeur Shop</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="in">
+  <h1>Ubeur</h1>
+  <p>El Driss, Auteur, Réalisateur et Comédien : un long métrage sorti en salles à Paris et 7 sélections à des festivals internationaux, 7 albums sous le nom Ubeur Songs, trois livres, un long métrage et une série en gestation.</p>
+  <div class="tiles">
+    <a class="tile" href="#film"><img src="img/film-grille.jpg" alt=""><span>Film</span></a>
+    <a class="tile mus" href="#musique"><b>7<small>albums</small></b><span>Musique</span></a>
+    <a class="tile" href="#livres"><img src="img/livre-dans-la-peau.jpg" alt=""><span>Livres</span></a>
+    <a class="tile" href="#boutique"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#2b1709"/><path d="M40 110 L100 75 Q150 105 200 75 L260 110 L235 165 L215 155 L215 330 L85 330 L85 155 L65 165 Z" fill="#f3ece4"/><text x="120" y="166" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="17" fill="#ff5a14">Ubeur</text></svg><span>Ubeur Shop</span></a>
+  </div>
+</div></header>
+
+<section class="band" id="film"><div class="in two film">
+  <img src="img/film-grille.jpg" alt="L'affiche du film Ubeur, derrière une grille" loading="lazy">
+  <div>
+    <h2>Ubeur, le film</h2>
+    <p>Un long métrage écrit et réalisé par Driss El Haddaoui, qui y joue aussi. Le film est sorti en salles et a été montré dans sept festivals internationaux.</p>
+    <p style="font-size:18px">KARIM 37 ans est chauffeur VTC, il a contracté une somme de 25 000 € auprès d’un homme peu scrupuleux pour acheter sa voiture, une berline noire. L’échéance arrive à son terme et KARIM n’a pas la totalité de la somme…</p>
+    <div class="facts">
+      <div><b>Long métrage</b><span>réalisation et rôle</span></div>
+      <div><b>7</b><span>festivals internationaux</span></div>
+      <div><b>En salles</b><span>sortie cinéma</span></div>
+    </div>
+    <div style="position:relative;aspect-ratio:16/9;margin-top:22px;border-radius:4px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/qCPrZyq1dqg" title="Bande-annonce du film Ubeur" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="btns"><a class="btn r" href="https://youtu.be/qCPrZyq1dqg">Bande-annonce sur YouTube</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="serie" style="border-top:1px solid var(--line)"><div class="in">
+  <h2>Série</h2>
+  <div style="border:1px solid var(--red);border-radius:4px;padding:clamp(22px,3vw,36px);margin-top:24px;background:linear-gradient(160deg,#2b1709,var(--bg) 75%)">
+    <p style="margin:0 0 10px"><span style="display:inline-block;border:1px dashed var(--red);color:var(--red);font-weight:600;font-size:14px;padding:3px 10px;border-radius:3px">En préparation</span></p>
+    <h3 style="font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:.02em">Ubeur7</h3>
+    <p style="color:var(--mut);margin:6px 0 16px">Une série créée par El Driss</p>
+    <p style="font-family:Oswald,sans-serif;font-size:22px;margin-bottom:6px">Mini-série de 7 épisodes de 30 minutes</p>
+    <p style="color:var(--red);font-family:Oswald,sans-serif;font-size:20px;margin:0">Drame · Thriller · Romance</p>
+    <p style="margin:20px 0 8px"><b>Ton :</b> réaliste, intime, oppressant, avec une tension croissante.</p>
+    <p style="margin:0;max-width:60em"><b>Ambiance :</b> la série alterne entre des moments intimes (les retrouvailles de Karim et Betty) et des scènes de tension (les menaces de Larcen, les confrontations avec Marco).</p>
+    <p style="color:var(--mut);font-size:14px;margin:18px 0 0">Œuvre déposée à la SACD sous le n° 713707031</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="musique"><div class="in">
+  <h2>Ubeur Songs</h2>
+  <p style="max-width:40em;color:var(--mut)">Rap, R&amp;B et néo-soul en français. El Driss écrit les textes de chaque chanson. Sept albums depuis 2025, à écouter sur toutes les plateformes.</p>
+  <div class="albums" id="albums"></div>
+  <div class="btns"><a class="btn r" href="https://open.spotify.com/artist/3rPLzfd1mes17BGJL1TmPc">Tout écouter sur Spotify</a><a class="btn" href="https://www.youtube.com/@UBEURSONGS">Chaîne YouTube</a></div>
+</div></section>
+
+<section class="band" id="livres"><div class="in">
+  <h2>Les livres d'El Driss</h2>
+  <p style="color:var(--mut);max-width:34em">Trois livres : Vivre à l'arrache en 2007, Une remorque pour ta mère en 2011, et Dans la peau... aujourd'hui.</p>
+  <div class="books">
+    <div class="bk">
+      <img src="img/livre-dans-la-peau.jpg" alt="Couverture de Dans la peau..." loading="lazy">
+      <h3>Dans la peau...</h3>
+      <p class="lead">Une nuit, avenue Foch, au volant d'une berline, François Barrât, patron puissant, renverse Kamel, un clandestin arrivé sous un nom d'emprunt.</p>
+      <p>François est sauvé grâce à une greffe du visage orchestrée par son propre avocat, Marc Garel, qui attendait depuis des années de se venger de l'homme qui l'humiliait, avec l'aide de son père chirurgien. Officiellement, François n'existe plus. Marc s'empare de sa place et de sa femme.</p>
+      <p>Rejeté partout, d'abord par sa femme, ses amis et les lieux qu'il fréquentait, avant d'être acculé vers un quartier populaire où vivait Kamel, il découvre un autre regard...</p>
+      <p>Une comédie drôle et décalée. Sauriez-vous vivre dans la peau d'un autre ?</p>
+      <p class="lead">Disponible sur Amazon : 12,90 €.</p>
+      <a class="btn r" href="https://www.amazon.fr/s?k=9798147985243">Acheter sur Amazon</a>
+    </div>
+    <div class="bk">
+      <img src="img/livre-vivre.jpg" alt="Couverture de Vivre à l'arrache" loading="lazy">
+      <h3>Vivre à l'arrache</h3>
+      <p style="margin:8px 0 12px"><span style="display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;border-radius:3px">Coup de cœur Fnac</span></p>
+      <p class="lead">Amine agonise sur une plage de Tanger, atteint par les tirs de gardes-côtes.</p>
+      <p>Comme un film, il revoit les épisodes de sa vie : son enfance au Maroc, son départ pour la France, le LEP, les foyers, les potes, les filles, les premiers larcins, les bagarres, la prison, la galère à Paris, l’expulsion…</p>
+      <p>Si le livre apporte un témoignage de première main sur la vie des jeunes des quartiers et sur l’immigration clandestine, il est avant tout une création romanesque originale par son écriture crue et décapante, et par son intrigue aux multiples rebondissements.</p>
+      <p>Les dernières séquences du livre constituent les pages les plus fortes jamais écrites sur les « pateras » et le passage du détroit.</p>
+      <p>Paru en 2007, collection « À la marge ». Éditions EDDIF et Non Lieu.</p>
+      <p class="lead" style="font-size:18px;font-weight:600;margin-bottom:4px">Prix : 10 €</p>
+      <p>Pour commander, écrivez à : <a href="mailto:eldriss777@gmail.com" style="color:var(--red)">eldriss777@gmail.com</a></p>
+    </div>
+    <div class="bk">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin-bottom:16px">
+        <img src="img/livre-remorque.jpg" alt="Couverture de Une remorque pour ta mère" loading="lazy" style="margin:0">
+        <img src="img/livre-plage.jpg" alt="Le livre Une remorque pour ta mère posé sur une plage" loading="lazy" style="margin:0;aspect-ratio:1">
+      </div>
+      <h3>Une remorque pour ta mère</h3>
+      <p class="lead">Faire croire à sa mère que l'on a réussi, que l'on mène une vie formidable. Lui mentir pour la mettre à l'abri des soucis. C’était facile, mais les mensonges remontent souvent en surface. Chérif l'apprend à ses dépens à la mort de sa mère.</p>
+      <p>Pour exaucer son souhait d'être enterrée là-bas, il entreprend le voyage en voiture, avec une remorque, en compagnie de son ami Sam. Mais le voyage n'est pas en reste… Ce road-movie commence à Paris, direction le Sud, l'Espagne, pour s’achever au Maroc.</p>
+      <p>Paru en 2011. Éditions Nord-Sud et Non Lieu.</p>
+      <p class="lead" style="font-size:18px;font-weight:600;margin-bottom:4px">Prix : 7 €</p>
+      <p>Pour commander, écrivez à : <a href="mailto:eldriss777@gmail.com" style="color:var(--red)">eldriss777@gmail.com</a></p>
+    </div>
+  </div>
+  <div style="margin-top:clamp(36px,5vw,64px);border:1px solid var(--line);border-radius:4px;padding:clamp(22px,3vw,40px);display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start">
+    <div>
+      <h3 style="font-size:clamp(30px,4vw,44px);font-weight:700">Vol au-dessus des mots</h3>
+      <p style="color:var(--mut);margin:6px 0 18px">Recueil de poèmes et de textes · El Driss</p>
+      <p style="font-family:Oswald,sans-serif;font-size:24px;line-height:1.25;color:var(--red);margin:0">« Dépêche-toi de vivre, parce que mourir n'attend pas. »</p>
+    </div>
+    <div>
+      <p style="color:var(--mut);font-size:14px;margin-bottom:8px">Préface</p>
+      <p>Ce recueil a été écrit dans des moments de joie et de peine, d'espoir et de désespoir. Chaque poème est né d'un souvenir, d'une émotion, d'une rencontre, d'une blessure ou d'une résilience.</p>
+      <p style="margin:0">J'espère que ces mots trouveront un écho chez ceux qui les liront. Car à l'évidence, la poésie n'est qu'un lien entre deux âmes.</p>
+      <p style="margin:20px 0 6px;font-size:18px;font-weight:600">Prix : 7 €</p>
+      <p style="margin:0 0 6px;font-weight:600">Pour commander le recueil, écrivez à : <a href="mailto:eldriss777@gmail.com" style="color:var(--red)">eldriss777@gmail.com</a></p>
+      <p style="color:var(--mut);font-size:14px;margin:0">© El Driss – Tous droits réservés. Toute reproduction, même partielle, est interdite.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="theatre" style="border-top:1px solid var(--line)"><div class="in">
+  <h2>Théâtre</h2>
+  <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:24px">
+    <div style="border:1px solid var(--red);border-radius:4px;padding:clamp(22px,3vw,36px);background:linear-gradient(160deg,#2b1709,var(--bg) 75%)">
+      <h3 style="font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:.02em">PARADIGME</h3>
+      <p style="color:var(--mut);margin:6px 0 18px">Pièce de théâtre en trois actes</p>
+      <p style="font-family:Oswald,sans-serif;font-size:24px;color:var(--red);margin-bottom:10px">Brutale. Sincère. Nécessaire.</p>
+      <p style="font-size:18px;margin:0">Une rue. Une porte cochère. Cinq égos. Zéro filtre.</p>
+      <p style="margin:18px 0 0">Paradigme est une comédie moderne, délicieusement acerbe. Elle met en lumière la manipulation des médias et la perversité des idées reçues qui régissent une partie de la population, ainsi que certaines problématiques qui traversent les relations humaines. L'échange est porté sur des sujets à débat. Le texte, drôle et cruel, est servi par des répliques mordantes. Un texte regroupant des individus à la croisée des chemins, avec pour thèmes : le virus, la thérapie génique, la manipulation des médias, l'immigration, le racisme, la pauvreté, l'amour…</p>
+      <p style="color:var(--mut);font-size:14px;margin:18px 0 0">Œuvre déposée à la SACD sous le n° 157097351</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="boutique"><div class="in shop">
+  <svg viewBox="0 0 700 300" role="img" aria-label="Un t-shirt, un bob et une casquette Ubeur">
+    <path d="M60 70 L120 40 Q150 62 180 40 L240 70 L220 120 L200 110 L200 270 L100 270 L100 110 L80 120 Z" fill="#f3ece4"/>
+    <path d="M120 40 Q150 62 180 40 Q150 72 120 40Z" fill="#cfc4b9"/>
+    <text x="128" y="116" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="14" fill="#ff5a14">Ubeur</text>
+    <ellipse cx="365" cy="216" rx="100" ry="28" fill="#c9440c"/>
+    <ellipse cx="365" cy="212" rx="100" ry="24" fill="#e5500f"/>
+    <path d="M300 213 Q300 130 365 128 Q430 130 430 213 Z" fill="#ff5a14"/>
+    <path d="M300 200 Q365 216 430 200 L430 213 Q365 228 300 213Z" fill="#0e0c0b" opacity=".55"/>
+    <text x="365" y="185" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="20" fill="#f3ece4">Ubeur</text>
+    <ellipse cx="575" cy="222" rx="88" ry="14" fill="#000" opacity=".35"/>
+    <path d="M500 214 Q498 138 568 132 Q640 136 642 214 Z" fill="#f3ece4"/>
+    <path d="M568 132 Q560 170 562 214" stroke="#cfc4b9" stroke-width="2" fill="none"/>
+    <circle cx="568" cy="133" r="5" fill="#ff5a14"/>
+    <path d="M600 206 Q668 202 694 222 Q650 230 596 218 Z" fill="#ff5a14"/>
+    <path d="M500 214 Q570 222 642 214 L642 206 Q570 214 500 206 Z" fill="#cfc4b9"/>
+    <text x="556" y="186" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="18" fill="#ff5a14">Ubeur Song</text>
+  </svg>
+  <div>
+    <img src="img/bob-ubeur.jpg" alt="Le vrai bob Ubeur, beige avec le logo orange" loading="lazy" style="width:100%;max-width:240px;border-radius:4px;display:block;margin-bottom:20px">
+    <h2>Ubeur Shop</h2>
+    <p>Des t-shirts, des bobs et des casquettes Ubeur, imprimés à la commande.</p>
+    <p style="font-size:18px;font-weight:600;margin-bottom:4px">T-shirt : 10 €</p>
+    <p style="font-size:18px;font-weight:600;margin-bottom:4px">Bob : 15 €</p>
+    <p style="font-size:18px;font-weight:600">Casquette : 15 €</p>
+    <span class="soon">Bientôt disponible</span>
+  </div>
+</div></section>
+
+<section class="band" id="apropos"><div class="in about">
+  <img src="img/portrait.jpg" alt="Portrait d'El Driss" loading="lazy">
+  <div>
+    <h2>El Driss</h2>
+    <p>Auteur, réalisateur et comédien, il a réalisé « Ubeur ». Il écrit des textes et des poèmes qu'il fait vivre sous le nom Ubeur Songs.</p>
+    <p>Son premier roman, « Vivre à l’arrache », est paru en 2006-2007 chez Paris-Méditerranée, puis son deuxième, « Une remorque pour ta mère », chez Nord Sud et Non Lieu en 2010-2011.</p>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="in">
+  <div><h3 style="color:var(--ink);margin-bottom:10px">Suivre El Driss</h3>
+    <a href="https://www.instagram.com/eldriss777/">Instagram · eldriss777</a>
+    <a href="https://www.tiktok.com/@ubeurfilm">TikTok · @ubeurfilm</a>
+    <a href="https://www.youtube.com/@UBEURSONGS">YouTube · Ubeur Songs</a>
+    <a href="https://open.spotify.com/artist/3rPLzfd1mes17BGJL1TmPc">Spotify · Ubeur Songs</a>
+  </div>
+  <div><h3 style="color:var(--ink);margin-bottom:10px">Contact</h3>
+    <p style="margin:0 0 6px">Presse, festivals, salles, partenariats :</p>
+    <a href="mailto:eldriss777@gmail.com">eldriss777@gmail.com</a>
+  </div>
+  <div style="align-self:end">© 2026 El Driss · ubeur.fr</div>
+</div></footer>
+
+<script>
+{
+const A=[
+ ["Le temps file","27 nov. 2026",7,"https://distrokid.com/hyperfollow/ubeursongs/le-temps-file",1,"ltf"],
+ ["Néons & Bitume","24 nov. 2026",7,"https://distrokid.com/hyperfollow/ubeursongs/nons--bitume",1,"neons"],
+ ["Néo soul/RnB : Forever","5 déc. 2025",10,"https://open.spotify.com/album/4bv4sPsqugzJwAEaXgG20D",0,"forever"],
+ ["Néo Soul/R&B : French Songs","30 nov. 2025",10,"https://open.spotify.com/album/6B7FicK332zooUQDRM04Mr",0,"french"],
+ ["Néo-Soul/French : R&B","27 nov. 2025",13,"https://open.spotify.com/album/4aHfBPbsiBJSHs0j3q0V7L",0,"neofr"],
+ ["Néo Soul","17 nov. 2025",7,"https://open.spotify.com/album/1f2w1BGOSrNIcGUWqQyFrR",0,"neo"],
+ ["Ubeur Songs","13 nov. 2025",7,"https://open.spotify.com/album/3MxV0re9phWgCwYjldNLuG",0,"ubeur"]];
+const e=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("albums").innerHTML=A.map(a=>`<a class="al${a[4]?" new":""}" href="${a[3]}"><img class="cv" src="img/album-${a[5]}.jpg" alt="" loading="lazy">${a[4]?'<span class="tag">Nouveau</span>':""}<h3>${e(a[0])}</h3><small>${a[1]} · ${a[2]} titres</small></a>`).join("");
+}
+</script>
+</body>
+</html>
